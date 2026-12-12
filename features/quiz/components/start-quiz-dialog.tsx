@@ -18,6 +18,8 @@ export function StartQuizButton({ quizId, quizTitle, size = "sm" }: { quizId: st
   const [autoAdvance, setAutoAdvance] = useState(true);
   const [revealSeconds, setRevealSeconds] = useState(5);
   const [leaderboardSeconds, setLeaderboardSeconds] = useState(6);
+  const [timeLimit, setTimeLimit] = useState<number | null>(6);
+  const [scoringMode, setScoringMode] = useState<"first_correct" | "speed">("first_correct");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -36,6 +38,8 @@ export function StartQuizButton({ quizId, quizTitle, size = "sm" }: { quizId: st
             auto_advance: autoAdvance,
             reveal_seconds: revealSeconds,
             leaderboard_seconds: leaderboardSeconds,
+            time_limit_seconds: timeLimit,
+            scoring_mode: scoringMode,
           },
         }),
       });
@@ -59,6 +63,24 @@ export function StartQuizButton({ quizId, quizTitle, size = "sm" }: { quizId: st
           <Field label="Event name (optional)" htmlFor="event-name" hint="Groups results on the leaderboard, e.g. “Youth Night – March”.">
             <Input id="event-name" value={eventName} maxLength={80} onChange={(e) => setEventName(e.target.value)} />
           </Field>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Time to answer" htmlFor="time-limit">
+              <Select id="time-limit" value={timeLimit ?? ""} onChange={(e) => setTimeLimit(e.target.value ? Number(e.target.value) : null)}>
+                {[5, 6, 8, 10, 15, 20, 30].map((s) => (
+                  <option key={s} value={s}>
+                    {s} seconds
+                  </option>
+                ))}
+                <option value="">Each question&apos;s own timer</option>
+              </Select>
+            </Field>
+            <Field label="Scoring" htmlFor="scoring-mode">
+              <Select id="scoring-mode" value={scoringMode} onChange={(e) => setScoringMode(e.target.value as "first_correct" | "speed")}>
+                <option value="first_correct">First correct answer takes the points</option>
+                <option value="speed">Everyone correct scores (faster = more)</option>
+              </Select>
+            </Field>
+          </div>
           <div className="flex items-center justify-between gap-4 rounded-2xl bg-ink/[0.03] p-3">
             <label htmlFor="late-join" className="text-sm">
               <span className="block font-semibold">Allow late joiners</span>

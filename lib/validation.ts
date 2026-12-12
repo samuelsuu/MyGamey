@@ -54,6 +54,8 @@ export const createSessionSchema = z.discriminatedUnion("gameType", [
         auto_advance: z.boolean().optional(),
         reveal_seconds: z.number().int().min(2).max(60).optional(),
         leaderboard_seconds: z.number().int().min(2).max(60).optional(),
+        scoring_mode: z.enum(["speed", "first_correct"]).optional(),
+        time_limit_seconds: z.number().int().min(5).max(120).nullable().optional(),
       })
       .default({}),
   }),

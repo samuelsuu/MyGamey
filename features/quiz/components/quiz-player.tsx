@@ -224,6 +224,11 @@ function RevealPhase({ state, round }: { state: ParticipantState; round: PlayerR
   const result = round.reveal?.my_result ?? null;
   const correctLabels = round.options.filter((o) => round.reveal?.correct_indices.includes(o.index)).map((o) => o.label);
   const correct = result?.is_correct ?? false;
+  const firstMode = state.session.scoring_mode === "first_correct";
+  const winner = state.round_winner;
+  const iWon = firstMode && winner?.participant_id === state.me.id;
+  const beaten = firstMode && correct && !iWon;
+  const headline = iWon ? "You got it first! ⚡" : beaten ? "Correct – but too slow!" : correct ? "Correct!" : result ? "Not this time" : "No answer";
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center" role="status" aria-live="polite">
       <ParticipantAvatar name={state.me.display_name} seed={state.me.avatar_seed} size="lg" mood={correct ? "happy" : result ? "sad" : "wow"} />
@@ -237,8 +242,14 @@ function RevealPhase({ state, round }: { state: ParticipantState; round: PlayerR
         {correct ? "✓" : result ? "✗" : "⏱"}
       </motion.div>
       <div>
-        <h2 className="font-display text-4xl font-extrabold">{correct ? "Correct!" : result ? "Not this time" : "No answer"}</h2>
-        {result && correct ? <p className="mt-1 text-xl font-bold text-leaf">+{formatScore(result.points)} points</p> : null}
+        <h2 className="font-display text-4xl font-extrabold">{headline}</h2>
+        {result && correct && result.points > 0 ? <p className="mt-1 text-xl font-bold text-leaf">+{formatScore(result.points)} points</p> : null}
+        {firstMode && winner && !iWon ? (
+          <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-sun px-3 py-1 font-bold text-ink">
+            <ParticipantAvatar name={winner.display_name} seed={winner.avatar_seed} size="xs" animated={false} /> {winner.display_name} got it first
+          </p>
+        ) : null}
+        {firstMode && !winner ? <p className="mt-2 text-white/70">Nobody got this one – no points awarded.</p> : null}
         <p className="mt-2 text-white/70">
           The answer was <span className="font-bold text-white">{correctLabels.join(" / ")}</span>
         </p>

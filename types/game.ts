@@ -11,6 +11,15 @@ export type GamePhase = "lobby" | "question" | "reveal" | "leaderboard" | "playi
 export type ParticipantStatus = "active" | "removed" | "left";
 export type QuestionType = "multiple_choice" | "true_false";
 export type AppRole = "super_admin" | "admin" | "host";
+export type ScoringMode = "speed" | "first_correct";
+
+export interface RoundWinner {
+  participant_id: string;
+  display_name: string;
+  avatar_seed: number;
+  response_ms: number;
+  points: number;
+}
 
 export interface LeaderboardEntry {
   participant_id: string;
@@ -113,11 +122,14 @@ export interface ParticipantState {
     participant_count: number;
     /** Server time the reveal/leaderboard screen auto-advances (null when not counting down). */
     auto_next_at: string | null;
+    scoring_mode: ScoringMode;
   };
   me: PlayerMe;
   round: PlayerRound | null;
   color: PlayerColorState | null;
   leaderboard: LeaderboardEntry[];
+  /** "First correct takes the points" winner of the current question (after it closes). */
+  round_winner: RoundWinner | null;
 }
 
 export interface JoinResult {
@@ -210,6 +222,8 @@ export interface HostSessionSettings {
   auto_advance?: boolean;
   reveal_seconds?: number;
   leaderboard_seconds?: number;
+  scoring_mode?: ScoringMode;
+  time_limit_seconds?: number | null;
 }
 
 export interface HostState {
@@ -226,6 +240,8 @@ export interface HostState {
   round: HostRound | null;
   participants: HostParticipant[];
   leaderboard: LeaderboardEntry[];
+  /** "First correct takes the points" winner of the current question (after it closes). */
+  round_winner: RoundWinner | null;
 }
 
 /** Realtime broadcast payload (hint only – never contains answers). */

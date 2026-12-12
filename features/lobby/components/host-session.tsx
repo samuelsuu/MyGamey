@@ -95,7 +95,13 @@ export function HostSession({ sessionId }: { sessionId: string }) {
                 </p>
               ) : (
                 <p className="rounded-2xl bg-white/[0.06] px-5 py-4 text-white/80">
-                  <span className="font-bold text-sun">{session.settings.total_questions} questions.</span> Answer fast – correct answers earn more points the quicker you are.
+                  <span className="font-bold text-sun">
+                    {session.settings.total_questions} questions
+                    {session.settings.time_limit_seconds ? ` · ${session.settings.time_limit_seconds}s each` : ""}.
+                  </span>{" "}
+                  {session.settings.scoring_mode === "first_correct"
+                    ? "Be quick! Only the FIRST correct answer wins the points for each question."
+                    : "Answer fast – correct answers earn more points the quicker you are."}
                 </p>
               )}
             </WaitingRoom>

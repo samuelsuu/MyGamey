@@ -12,7 +12,7 @@ import { toLeaderboardRows } from "@/features/lobby/rows";
 import { useTicker } from "@/hooks/use-server-clock";
 import { playSound } from "@/lib/sound";
 import type { HostAction } from "@/lib/validation";
-import type { HostRound, HostState } from "@/types/game";
+import type { HostRound, HostState, RoundWinner } from "@/types/game";
 import { cn } from "@/utils/cn";
 import { ANSWER_STYLES, AnswerShape } from "../answer-styles";
 import { AnswerOption } from "./answer-option";
@@ -101,7 +101,7 @@ export function QuizHostView({
           </motion.div>
         ) : session.phase === "reveal" ? (
           <motion.div key={`r-${round.id}`} className="flex flex-1 flex-col gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <RevealStage round={round} />
+            <RevealStage round={round} firstMode={session.settings.scoring_mode === "first_correct"} winner={state.round_winner} />
           </motion.div>
         ) : session.phase === "leaderboard" ? (
           <motion.div key={`l-${round.id}`} className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
@@ -240,7 +240,7 @@ function QuestionStage({ round, now, paused, answered, players }: { round: HostR
   );
 }
 
-function RevealStage({ round }: { round: HostRound }) {
+function RevealStage({ round, firstMode, winner }: { round: HostRound; firstMode: boolean; winner: RoundWinner | null }) {
   const q = round.question!;
   const counts = new Map(round.distribution.map((d) => [d.index, d.count]));
   const max = Math.max(1, ...round.distribution.map((d) => d.count));
@@ -249,6 +249,29 @@ function RevealStage({ round }: { round: HostRound }) {
   return (
     <>
       <QuestionCard size="lg" number={round.number} total={round.total} prompt={q.prompt} imageUrl={null} />
+      {firstMode ? (
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 300, damping: 16 }}
+          className="mx-auto flex items-center gap-4 rounded-3xl border-2 border-ink bg-sun px-6 py-3 text-ink shadow-pop"
+          aria-live="polite"
+        >
+          {winner ? (
+            <>
+              <ParticipantAvatar name={winner.display_name} seed={winner.avatar_seed} size="lg" mood="happy" />
+              <div className="text-left">
+                <p className="font-display text-3xl font-extrabold">⚡ {winner.display_name} got it first!</p>
+                <p className="font-semibold">
+                  +{winner.points.toLocaleString()} points · {(winner.response_ms / 1000).toFixed(2)}s
+                </p>
+              </div>
+            </>
+          ) : (
+            <p className="font-display text-2xl font-extrabold">Nobody got it right – no points this round</p>
+          )}
+        </motion.div>
+      ) : null}
       <div className="mx-auto flex h-52 w-full max-w-3xl items-end justify-center gap-4 sm:gap-8" aria-label="Answer distribution">
         {q.options.map((o) => {
           const count = counts.get(o.index) ?? 0;
