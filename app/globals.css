@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   Harvest of LC – design tokens
+   Warm "harvest field" palette: cream paper, deep plum ink, and five festival colours.
+   Game stages (host screen, player phones) use the dark ink surface for projector contrast.
+   ============================================================================= */
+@theme {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #17122b;
+  --color-ink-2: #221a3d;
+  --color-ink-3: #2f2654;
+  --color-cream: #fff6e9;
+  --color-paper: #fffdf8;
+  --color-line: #eadfcd;
+  --color-muted: #6b6380;
+  --color-muted-dark: #b9b1d0;
+
+  --color-harvest: #ff7a1a;
+  --color-harvest-dark: #d95f05;
+  --color-sun: #ffc928;
+  --color-leaf: #1fae5b;
+  --color-berry: #e8436f;
+  --color-sky: #2f6fed;
+  --color-grape: #7b4de0;
+
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-pop: 0 6px 0 0 rgb(23 18 43 / 0.9);
+  --shadow-pop-sm: 0 3px 0 0 rgb(23 18 43 / 0.9);
+  --shadow-soft: 0 18px 40px -18px rgb(23 18 43 / 0.35);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--tw-rotate, 0)); }
+    50% { transform: translateY(-10px) rotate(var(--tw-rotate, 0)); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  /* Subtle seed-dot texture used on paper surfaces. */
+  .bg-seeds {
+    background-image: radial-gradient(rgb(23 18 43 / 0.07) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+  }
+  .bg-seeds-dark {
+    background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+  .stage {
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(60rem 30rem at 10% -10%, rgb(123 77 224 / 0.35), transparent 60%),
+      radial-gradient(50rem 30rem at 110% 110%, rgb(255 122 26 / 0.22), transparent 60%);
+    color: white;
+  }
+  .text-balance { text-wrap: balance; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

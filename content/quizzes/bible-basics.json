@@ -1,0 +1,25 @@
+{
+  "title": "Bible Basics – Easy Round",
+  "description": "A friendly warm-up for all ages: simple questions and quick true-or-false.",
+  "category": "bible-knowledge",
+  "questions": [
+    { "type": "multiple_choice", "prompt": "What is the first book of the Bible?", "options": ["Exodus", "Genesis", "Matthew", "Psalms"], "answer": 1, "time": 15 },
+    { "type": "true_false", "prompt": "Adam and Eve lived in the Garden of Eden.", "answer": true },
+    { "type": "multiple_choice", "prompt": "How many disciples did Jesus choose?", "options": ["7", "10", "12", "40"], "answer": 2, "time": 15 },
+    { "type": "true_false", "prompt": "Jesus was born in Nazareth.", "answer": false },
+    { "type": "multiple_choice", "prompt": "Who was thrown into the lions' den?", "options": ["Daniel", "Joseph", "Elijah", "Samuel"], "answer": 0, "time": 15 },
+    { "type": "true_false", "prompt": "Moses parted the Red Sea.", "answer": true },
+    { "type": "multiple_choice", "prompt": "What did Jesus turn water into at the wedding in Cana?", "options": ["Milk", "Oil", "Juice", "Wine"], "answer": 3, "time": 15 },
+    { "type": "true_false", "prompt": "The New Testament has 39 books.", "answer": false },
+    { "type": "multiple_choice", "prompt": "Who was the mother of Jesus?", "options": ["Martha", "Mary", "Elizabeth", "Sarah"], "answer": 1, "time": 15 },
+    { "type": "true_false", "prompt": "Peter denied Jesus three times.", "answer": true },
+    { "type": "multiple_choice", "prompt": "For how many days and nights did it rain during the flood?", "options": ["7", "12", "40", "100"], "answer": 2, "time": 15 },
+    { "type": "true_false", "prompt": "Paul was one of the original twelve disciples.", "answer": false },
+    { "type": "multiple_choice", "prompt": "Who was swallowed by a great fish?", "options": ["Jonah", "Noah", "Peter", "Elijah"], "answer": 0, "time": 15 },
+    { "type": "true_false", "prompt": "Jesus fed 5,000 people with five loaves and two fish.", "answer": true },
+    { "type": "multiple_choice", "prompt": "Who built the ark?", "options": ["Abraham", "Moses", "Noah", "David"], "answer": 2, "time": 15 },
+    { "type": "true_false", "prompt": "Samson's great strength was connected to his hair.", "answer": true },
+    { "type": "true_false", "prompt": "Jesus raised Lazarus from the dead.", "answer": true },
+    { "type": "true_false", "prompt": "Goliath was killed by King Saul.", "answer": false }
+  ]
+}

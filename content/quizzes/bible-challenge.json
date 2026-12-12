@@ -1,0 +1,27 @@
+{
+  "title": "Harvest Bible Challenge",
+  "description": "20 challenging Bible questions – people, places and prophets from Genesis to Revelation.",
+  "category": "bible-knowledge",
+  "questions": [
+    { "type": "multiple_choice", "prompt": "How old was Joseph when his brothers sold him into Egypt?", "options": ["30 years", "17 years", "25 years", "40 years"], "answer": 1 },
+    { "type": "multiple_choice", "prompt": "What was the name of the man who replaced Judas Iscariot as an apostle?", "options": ["Barnabas", "Matthias", "Stephen", "Silas"], "answer": 1 },
+    { "type": "multiple_choice", "prompt": "Which king saw the handwriting on the wall, \"Mene, Mene, Tekel, Upharsin\"?", "options": ["Nebuchadnezzar", "Darius", "Belshazzar", "Cyrus"], "answer": 2 },
+    { "type": "multiple_choice", "prompt": "Who was the father of John the Baptist?", "options": ["Joseph", "Simeon", "Zacharias", "Eli"], "answer": 2 },
+    { "type": "multiple_choice", "prompt": "What was the name of Sarah's handmaid who bore Abraham a son, Ishmael?", "options": ["Keturah", "Hagar", "Rebekah", "Bilhah"], "answer": 1 },
+    { "type": "multiple_choice", "prompt": "How many years did the Israelites wander in the wilderness?", "options": ["30 years", "70 years", "40 years", "120 years"], "answer": 2 },
+    { "type": "multiple_choice", "prompt": "In which river was Jesus baptized?", "options": ["River Nile", "River Euphrates", "River Jordan", "River Tigris"], "answer": 2 },
+    { "type": "multiple_choice", "prompt": "Who was the first martyr of the early church, stoned to death?", "options": ["James", "Stephen", "Paul", "Peter"], "answer": 1 },
+    { "type": "multiple_choice", "prompt": "In the book of Revelation, how many churches were written to?", "options": ["5", "12", "7", "10"], "answer": 2 },
+    { "type": "multiple_choice", "prompt": "Which prophet married a prostitute as a sign to Israel?", "options": ["Amos", "Hosea", "Joel", "Micah"], "answer": 1 },
+    { "type": "multiple_choice", "prompt": "What was the name of Moses' father-in-law, the priest of Midian?", "options": ["Aaron", "Jethro", "Balaam", "Laban"], "answer": 1 },
+    { "type": "multiple_choice", "prompt": "Who was the only female judge in Israel?", "options": ["Ruth", "Esther", "Deborah", "Miriam"], "answer": 2 },
+    { "type": "multiple_choice", "prompt": "What was the name of the giant David killed, and how tall was he?", "options": ["Og, 9 feet", "Goliath, about 9 feet 9 inches", "Anak, 12 feet", "Sihon, 7 feet"], "answer": 1, "time": 25 },
+    { "type": "multiple_choice", "prompt": "Which book of the Bible has the shortest verse, \"Jesus wept\"?", "options": ["Matthew", "Mark", "Luke", "John"], "answer": 3 },
+    { "type": "multiple_choice", "prompt": "How many books are in the Old Testament?", "options": ["27", "39", "66", "40"], "answer": 1 },
+    { "type": "multiple_choice", "prompt": "Which king ordered all male babies in Bethlehem to be killed after Jesus was born?", "options": ["Caesar Augustus", "Herod the Great", "Pontius Pilate", "Herod Antipas"], "answer": 1, "time": 25 },
+    { "type": "multiple_choice", "prompt": "On which mountain did Moses receive the Ten Commandments?", "options": ["Mount Carmel", "Mount Olivet", "Mount Sinai", "Mount Zion"], "answer": 2 },
+    { "type": "multiple_choice", "prompt": "Which disciple was \"the disciple whom Jesus loved\" and wrote the book of Revelation?", "options": ["Peter", "James", "John", "Paul"], "answer": 2, "time": 25 },
+    { "type": "multiple_choice", "prompt": "In the parable of the Good Samaritan, who passed by first and did not help?", "options": ["A tax collector", "A Levite", "A priest", "A Pharisee"], "answer": 2, "time": 25 },
+    { "type": "multiple_choice", "prompt": "Who carried Jesus' cross to Golgotha?", "options": ["Joseph of Arimathea", "Simon of Cyrene", "Barabbas", "Nicodemus"], "answer": 1, "points": 2000 }
+  ]
+}

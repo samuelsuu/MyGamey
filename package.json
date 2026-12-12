@@ -1,0 +1,61 @@
+{
+  "name": "harvest-of-lc-games-arena",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true vitest run",
+    "test:unit": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true vitest run tests/unit",
+    "test:db": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true vitest run tests/db",
+    "test:watch": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true vitest",
+    "sounds": "node scripts/generate-sounds.mjs",
+    "admin:grant": "node --env-file=.env.local --import tsx scripts/grant-role.ts",
+    "load-test": "tsx scripts/load-test.ts",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run build",
+    "quiz:import": "node --env-file=.env.local scripts/import-quiz.mjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.14",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "canvas-confetti": "^1.9.4",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "framer-motion": "^12.43.0",
+    "howler": "^2.2.4",
+    "lucide-react": "^1.91.0",
+    "next": "16.5.1",
+    "qrcode.react": "^4.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.93.0",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/howler": "^2.2.13",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "pg": "^8.23.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

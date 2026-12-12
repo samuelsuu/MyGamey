@@ -1,0 +1,9 @@
+# Never upload local secrets or dev-only material
+.env
+.env.local
+.env.*.local
+supabase/setup/
+tests/
+scripts/load-test.ts
+.next/
+node_modules/

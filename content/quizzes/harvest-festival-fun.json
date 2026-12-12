@@ -1,0 +1,22 @@
+{
+  "title": "Harvest Festival Fun",
+  "description": "Light-hearted harvest trivia – sowing, reaping, feasts and fellowship.",
+  "category": "youth-fun",
+  "questions": [
+    { "type": "multiple_choice", "prompt": "Which of these is traditionally harvested in autumn?", "options": ["Pumpkins", "Snowdrops", "Tulips", "Daffodils"], "answer": 0, "time": 15 },
+    { "type": "true_false", "prompt": "Ruth gleaned in the fields of Boaz during the harvest.", "answer": true },
+    { "type": "multiple_choice", "prompt": "Jesus said the harvest is plentiful but the ___ are few.", "options": ["Seeds", "Workers", "Barns", "Days"], "answer": 1 },
+    { "type": "multiple_choice", "prompt": "Which grain is used to make most bread?", "options": ["Rice", "Wheat", "Oats", "Corn"], "answer": 1, "time": 15 },
+    { "type": "true_false", "prompt": "A tithe means giving a tenth.", "answer": true },
+    { "type": "multiple_choice", "prompt": "\"Whatever a man sows, that he will also ___.\" (Galatians 6:7)", "options": ["Keep", "Reap", "Lose", "Sell"], "answer": 1, "time": 15 },
+    { "type": "true_false", "prompt": "The Feast of Tabernacles (Booths) was a harvest celebration in Israel.", "answer": true },
+    { "type": "multiple_choice", "prompt": "In the parable of the sower, which seed produced a crop up to a hundred times what was sown?", "options": ["Seed on the path", "Seed on rocky ground", "Seed among thorns", "Seed on good soil"], "answer": 3 },
+    { "type": "multiple_choice", "prompt": "Which fruit grows on a vine and is dried to make raisins?", "options": ["Apples", "Grapes", "Mangoes", "Oranges"], "answer": 1, "time": 15 },
+    { "type": "true_false", "prompt": "In Joseph's time, Egypt had seven years of plenty followed by seven years of famine.", "answer": true },
+    { "type": "multiple_choice", "prompt": "Which tool did farmers in Bible times use to separate grain from the chaff?", "options": ["A hammer", "A winnowing fork", "A fishing net", "A sling"], "answer": 1 },
+    { "type": "multiple_choice", "prompt": "Which festival came 50 days after Passover and celebrated the wheat harvest?", "options": ["Purim", "Pentecost", "Hanukkah", "Passover"], "answer": 1 },
+    { "type": "true_false", "prompt": "Psalm 126 says those who sow in tears will reap with songs of joy.", "answer": true },
+    { "type": "multiple_choice", "prompt": "Which of these is a root vegetable?", "options": ["Tomato", "Lettuce", "Carrot", "Apple"], "answer": 2, "time": 15 },
+    { "type": "multiple_choice", "prompt": "Which fruit of the Spirit comes last in Galatians 5:22–23?", "options": ["Patience", "Kindness", "Self-control", "Faithfulness"], "answer": 2, "points": 2000 }
+  ]
+}
