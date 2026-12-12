@@ -103,3 +103,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* -----------------------------------------------------------------------------
+   Animated participant avatars (disabled by the reduced-motion rule above)
+   ----------------------------------------------------------------------------- */
+@keyframes avatar-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes avatar-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+@keyframes avatar-sway {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+.avatar-bob { animation: avatar-bob 2.6s ease-in-out infinite; }
+.avatar-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: avatar-blink 4.8s ease-in-out infinite;
+}
+.avatar-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: avatar-sway 3.2s ease-in-out infinite;
+}

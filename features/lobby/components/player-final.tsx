@@ -28,7 +28,7 @@ export function PlayerFinal({ state }: { state: ParticipantState; token: string 
     if (!session.next_session_pin) return;
     setJoining(true);
     try {
-      const result = await playerApi.join(session.next_session_pin, me.display_name);
+      const result = await playerApi.join(session.next_session_pin, me.display_name, me.avatar_seed);
       savePass({
         token: result.token,
         participantId: result.participantId,

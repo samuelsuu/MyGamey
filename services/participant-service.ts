@@ -38,7 +38,7 @@ export async function lookupPin(pin: string, ipHash: string) {
   return data as { id: string; title: string; game_type: GameType; status: string; event_name: string | null };
 }
 
-export async function joinGame(input: { pin: string; displayName: string; ipHash: string }): Promise<JoinResult> {
+export async function joinGame(input: { pin: string; displayName: string; ipHash: string; avatarSeed?: number }): Promise<JoinResult> {
   await enforceRateLimit("joinPerIp", input.ipHash);
   await enforceRateLimit("joinPerPin", input.pin);
 
@@ -51,6 +51,10 @@ export async function joinGame(input: { pin: string; displayName: string; ipHash
   });
   if (error) throw toAppError(error);
   const row = data as { participant_id: string; session_id: string; game_type: GameType; display_name: string };
+  if (input.avatarSeed !== undefined) {
+    // Cosmetic only: the player's chosen avatar (validated integer). Failure is non-fatal.
+    await getAdminSupabase().from("game_participants").update({ avatar_seed: input.avatarSeed }).eq("id", row.participant_id);
+  }
   return {
     token,
     participantId: row.participant_id,

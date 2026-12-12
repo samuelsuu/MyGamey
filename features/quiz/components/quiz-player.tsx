@@ -5,6 +5,7 @@ import { Flame, Hourglass, Pause } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { CountdownTimer } from "@/components/game/countdown-timer";
 import { Leaderboard } from "@/components/game/leaderboard";
+import { ParticipantAvatar } from "@/components/game/participant-avatar";
 import { ScoreDisplay } from "@/components/game/score-display";
 import { toast } from "@/components/ui/toast";
 import { useTicker } from "@/hooks/use-server-clock";
@@ -225,6 +226,7 @@ function RevealPhase({ state, round }: { state: ParticipantState; round: PlayerR
   const correct = result?.is_correct ?? false;
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center" role="status" aria-live="polite">
+      <ParticipantAvatar name={state.me.display_name} seed={state.me.avatar_seed} size="lg" mood={correct ? "happy" : result ? "sad" : "wow"} />
       <motion.div
         initial={{ scale: 0.4, rotate: -10 }}
         animate={{ scale: 1, rotate: 0 }}

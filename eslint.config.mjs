@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Deno runtime (Supabase Edge Functions) – linted/type-checked by the Supabase CLI.
     "supabase/functions/**",
+    // Deployment tool output
+    ".netlify/**",
+    ".vercel/**",
   ]),
 ]);
 

@@ -1,10 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Brain, History, Palette } from "lucide-react";
+import { ArrowLeft, ArrowRight, Brain, Dices, History, Palette } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { randomAvatarSeed } from "@/components/game/avatar-traits";
 import { GamePinInput } from "@/components/game/game-pin-input";
+import { ParticipantAvatar } from "@/components/game/participant-avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/form";
 import { ApiError } from "@/lib/http";
@@ -35,6 +37,7 @@ export function JoinFlow() {
   const name = typedName ?? storedName;
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [avatarSeed, setAvatarSeed] = useState(0);
   const lastPass = useLastPass();
 
   const lookup = useCallback(async (value: string) => {
@@ -43,6 +46,8 @@ export function JoinFlow() {
     try {
       const { session: found } = await playerApi.lookup(value);
       setSession({ ...found, pin: value });
+      // Chosen on the client after lookup (never during SSR), so there is no hydration mismatch.
+      setAvatarSeed(randomAvatarSeed());
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Couldn't check that PIN.");
     } finally {
@@ -68,7 +73,7 @@ export function JoinFlow() {
     setLoading(true);
     preloadSounds();
     try {
-      const result = await playerApi.join(session.pin, parsed.data);
+      const result = await playerApi.join(session.pin, parsed.data, avatarSeed);
       savePass({
         token: result.token,
         participantId: result.participantId,
@@ -160,7 +165,13 @@ export function JoinFlow() {
                 </p>
               </div>
             </div>
-            <form className="mt-6 space-y-4" onSubmit={join}>
+            <div className="mt-6 flex flex-col items-center gap-3">
+              <ParticipantAvatar name={name || "You"} seed={avatarSeed} size="xl" className="shadow-pop" />
+              <Button variant="outline" size="sm" onClick={() => setAvatarSeed(randomAvatarSeed())} aria-label="Shuffle avatar">
+                <Dices className="h-4 w-4" aria-hidden /> Shuffle avatar
+              </Button>
+            </div>
+            <form className="mt-4 space-y-4" onSubmit={join}>
               <label htmlFor="display-name" className="block font-display text-2xl font-extrabold">
                 What should we call you?
               </label>

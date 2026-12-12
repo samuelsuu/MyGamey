@@ -17,8 +17,8 @@ export const playerApi = {
       `/api/play/lookup?pin=${encodeURIComponent(pin)}`,
     ),
 
-  join: (pin: string, displayName: string) =>
-    apiFetch<JoinResult>("/api/play/join", { method: "POST", body: JSON.stringify({ pin, displayName }) }),
+  join: (pin: string, displayName: string, avatarSeed?: number) =>
+    apiFetch<JoinResult>("/api/play/join", { method: "POST", body: JSON.stringify({ pin, displayName, avatarSeed }) }),
 
   state: (sessionId: string, token: string) => apiFetch<ParticipantState>(`/api/play/${sessionId}/state`, { token }),
 

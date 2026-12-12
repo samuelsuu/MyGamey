@@ -11,6 +11,6 @@ import { joinGame } from "@/services/participant-service";
 export async function POST(request: NextRequest) {
   return handle("api.play.join", async () => {
     const input = await parseJson(request, joinSchema);
-    return joinGame({ pin: input.pin, displayName: input.displayName, ipHash: clientIpHash(request) });
+    return joinGame({ pin: input.pin, displayName: input.displayName, avatarSeed: input.avatarSeed, ipHash: clientIpHash(request) });
   });
 }

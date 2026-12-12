@@ -21,7 +21,9 @@ export const displayNameSchema = z
       .regex(/^[\p{L}\p{N}\p{Emoji_Presentation} .,'!?_-]+$/u, "Letters, numbers and simple punctuation only"),
   );
 
-export const joinSchema = z.object({ pin: pinSchema, displayName: displayNameSchema });
+export const avatarSeedSchema = z.number().int().min(0).max(999_999);
+
+export const joinSchema = z.object({ pin: pinSchema, displayName: displayNameSchema, avatarSeed: avatarSeedSchema.optional() });
 
 export const answerSchema = z.object({
   roundId: z.uuid(),
