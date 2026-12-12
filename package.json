@@ -16,7 +16,8 @@
     "admin:grant": "node --env-file=.env.local --import tsx scripts/grant-role.ts",
     "load-test": "tsx scripts/load-test.ts",
     "verify": "npm run typecheck && npm run lint && npm test && npm run build",
-    "quiz:import": "node --env-file=.env.local scripts/import-quiz.mjs"
+    "quiz:import": "node --env-file=.env.local scripts/import-quiz.mjs",
+    "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.14",
@@ -40,6 +41,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
+    "@netlify/plugin-nextjs": "^5.16.11",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/canvas-confetti": "^1.9.0",
     "@types/howler": "^2.2.13",

@@ -1,0 +1,11 @@
+# Netlify deployment (Next.js runtime via @netlify/plugin-nextjs, auto-detected).
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

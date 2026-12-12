@@ -49,3 +49,6 @@ supabase/.temp
 
 # Generated one-time setup (contains the admin email)
 supabase/setup/
+
+# Netlify local state
+.netlify/
