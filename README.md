@@ -1,6 +1,8 @@
-# Harvest of LC – Games Arena
+# Harvest Blitz
 
-A live, multiplayer games platform for Harvest of LC youth and community events.
+*by Lightworld City*
+
+A live, multiplayer games platform for Lightworld City youth and community events.
 
 - **Harvest Quiz Challenge**: a Kahoot-style live quiz. Questions show on the projector, players answer on their phones, and faster correct answers score more. The leaderboard animates after every question and the game ends with a podium celebration.
 - **Pick the Color**: three fast color games. **Reaction** (tap the named color), **Memory** (repeat the flashing sequence) and **Reverse** (tap anything except the banned color). Groups play them live, and anyone can practise solo with no account.

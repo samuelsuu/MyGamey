@@ -23,7 +23,7 @@ export default async function NoAccessPage() {
           {viewer.user ? (
             <>
               You&apos;re signed in as <strong className="text-ink">{viewer.user.email}</strong>, but this account hasn&apos;t been given a host
-              or administrator role yet. Ask a Harvest of LC administrator to grant you access.
+              or administrator role yet. Ask a Harvest Blitz administrator at Lightworld City to grant you access.
             </>
           ) : (
             "Please sign in with a host account."

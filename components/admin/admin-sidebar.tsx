@@ -82,7 +82,7 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
     <Link href="/admin" onClick={onNavigate} className="flex items-center gap-2.5">
       <LogoMark />
       <span className="leading-none">
-        <span className="block font-display text-lg font-extrabold">Harvest of LC</span>
+        <span className="block font-display text-lg font-extrabold italic">Harvest <span className="text-harvest">Blitz</span></span>
         <span className="block text-[11px] font-bold uppercase tracking-[0.22em] text-harvest-dark">Admin</span>
       </span>
     </Link>

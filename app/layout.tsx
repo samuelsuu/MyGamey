@@ -7,9 +7,9 @@ const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["l
 const body = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Harvest of LC – Games Arena", template: "%s · Harvest of LC Games" },
-  description: "Live multiplayer quiz and colour challenge games for Harvest of LC youth and community events.",
-  applicationName: "Harvest of LC Games Arena",
+  title: { default: "Harvest Blitz – Live Bible quiz & color games by Lightworld City", template: "%s · Harvest Blitz" },
+  description: "Harvest Blitz by Lightworld City: live multiplayer Bible quizzes and lightning-fast color challenges. Join with a PIN, play on your phone.",
+  applicationName: "Harvest Blitz",
 };
 
 export const viewport: Viewport = {

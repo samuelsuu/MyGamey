@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { requireAdminPage } from "@/services/auth-service";
 
-export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin · Harvest of LC" } };
+export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin · Harvest Blitz" } };
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const ctx = await requireAdminPage("/admin");

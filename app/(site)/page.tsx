@@ -20,7 +20,7 @@ export default async function LandingPage() {
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pb-24 lg:pt-16">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-sun px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em]">
-              <PartyPopper className="h-4 w-4" aria-hidden /> Welcome to the Arena
+              <PartyPopper className="h-4 w-4" aria-hidden /> Welcome to Harvest Blitz
             </p>
             <h1 className="mt-5 text-balance font-display text-5xl font-extrabold leading-[0.95] sm:text-6xl lg:text-7xl">
               Gather. Play.
@@ -32,7 +32,7 @@ export default async function LandingPage() {
               together.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-ink/75">
-              The Harvest of LC Games Arena brings everyone into the game – live Bible &amp; trivia quizzes on the big screen and
+              Harvest Blitz by Lightworld City brings everyone into the game – live Bible &amp; trivia quizzes on the big screen and
               lightning-fast colour challenges, played from any phone. No app, no sign-up: just a PIN.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

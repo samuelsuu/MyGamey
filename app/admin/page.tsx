@@ -29,7 +29,7 @@ export default async function AdminOverviewPage() {
 
   return (
     <>
-      <AdminPageHeader eyebrow="Admin" title={`Welcome back, ${displayName.split(" ")[0]}`} description="Here's how the Games Arena is doing." />
+      <AdminPageHeader eyebrow="Admin" title={`Welcome back, ${displayName.split(" ")[0]}`} description="Here's how Harvest Blitz is doing." />
 
       <DashboardStats
         stats={[
